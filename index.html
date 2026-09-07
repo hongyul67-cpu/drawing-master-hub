@@ -37,15 +37,6 @@
           padding:11px 14px;font-size:.87rem;color:var(--text-dim);line-height:1.6;margin-bottom:16px}
   .rcnote b{color:var(--correct)}
   .hidden{display:none !important}
-  /* 수업 슬라이드(board.js)가 열려 있는 동안에는 본체를 가린다.
-     레이어가 화면을 덮고 있어 누를 수 없는데, 겹침 검사에는 겹친 것으로 잡힌다.
-     .bd-unit 에는 transition 이 걸려 있어 물려받은 visibility 가 늦게 적용되므로
-     자식까지 직접 지정하고 transition 을 끈다. */
-  body.bd-open .wrap,
-  body.bd-open footer,
-  body.bd-open .wrap *,
-  body.bd-open footer *{visibility:hidden;transition:none}
-
   .classrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
   .clsbtn{background:transparent;border:1px solid rgba(255,180,84,.55);color:var(--accent);
           border-radius:24px;padding:11px 18px;font-size:.88rem;font-weight:800;cursor:pointer;
@@ -117,18 +108,10 @@
     </div>
   </div>
 
+  <!-- 수업 슬라이드 — 예전 board.html 이 여기로 들어왔습니다 -->
   <div class="classrow">
-    <button class="clsbtn" id="btnClass" type="button" aria-pressed="false">🎓 수업모드로 열기</button>
-    <span class="clshint" id="clsHint"></span>
-  </div>
-
-  <!-- 수업 슬라이드(전자칠판) — 예전 board.html 이 여기로 들어왔습니다 -->
-  <div class="classrow">
-    <button class="clsbtn" id="btnBoard" type="button" aria-pressed="false" aria-controls="boardPanel">🖥️ 전자칠판 수업자료 열기</button>
-    <span class="clshint">앞에서 설명할 때 쓰는 슬라이드 12장 — 요점 → 발문 → 퀴즈 → 정답 순으로 한 장씩 엽니다.</span>
-  </div>
-  <div class="panel hidden" id="boardPanel">
-    <div id="boardHome"></div>
+    <button class="clsbtn" id="btnBoard" type="button">📽️ 수업 슬라이드 열기</button>
+    <span class="clshint">앞에서 설명할 때 쓰는 슬라이드 <b>25장</b>(단원 6개) — 요점 → 발문 → 퀴즈 → 정답 순으로 한 장씩 엽니다.</span>
   </div>
 
   <div class="filters" id="filters"></div>
@@ -145,9 +128,9 @@
   진도 표시는 이 기기에만 저장됩니다(localStorage). 제작: hong
 </footer>
 
-<!-- 수업 슬라이드 원고(lesson.js) + 공용 슬라이드 화면(board.js) -->
+<!-- 수업 슬라이드 원고(lesson.js) + 공용 슬라이드 화면(links/board-pro.js) -->
 <script src="lesson.js"></script>
-<script src="board.js"></script>
+<script src="https://hongyul67-cpu.github.io/links/board-pro.js"></script>
 <script>
 (function(){
 "use strict";
@@ -156,32 +139,50 @@ const el=id=>document.getElementById(id);
 /* 선생님이 ?rc=... 로 열면 모든 도구 링크에 그대로 물려 준다 */
 const RC=new URLSearchParams(location.search).get("rc");
 /* 수업 슬라이드 — 예전 board.html 을 이 안으로 들여왔다.
-   원고는 lesson.js, 화면은 board.js(모든 도구 공용)가 담당한다.
-   슬라이드에서 학생용 도구로 넘어갈 때 ?rc= 는 board.js 가 알아서 붙인다. */
-let boardReady=false;
+   원고는 lesson.js, 화면은 공용 뷰어 links/board-pro.js 가 맡는다(사본을 두지 않는다).
+   슬라이드 마지막의 「학생용 도구로 가기」 링크에는 ?rc= 를 여기서 물려 준다. */
+let boardMenu=null;
+
+function boardDeck(){
+  return LESSON.map((s,i)=>{
+    /* 보기 순서를 슬라이드마다 한 칸씩 돌린다 — 정답이 늘 같은 자리에 오지 않게.
+       해설은 보기 번호가 아니라 낱말로 쓰여 있어 순서를 바꿔도 어긋나지 않는다. */
+    const n=(s.anso||[]).length, r=n?i%n:0;
+    const anso=n?s.anso.slice(r).concat(s.anso.slice(0,r)):s.anso;
+    const ansa=n?(s.ansa-r+n)%n:s.ansa;
+    const go=s.go
+      ? '<div style="margin-top:10px"><a href="'+withRC(s.go[1])+'" '+
+        'style="color:#7cc6ff;font-weight:800;text-decoration:underline">'+s.go[0]+' →</a></div>'
+      : '';
+    return Object.assign({},s,{anso:anso,ansa:ansa,anse:(s.anse||'')+go});
+  });
+}
+function boardMenuBuild(){
+  const deck=boardDeck();
+  const MENU=UNITS.map(U=>({
+    icon:'📘', title:U.name, desc:'슬라이드 '+U.idx.length+'장',
+    run:{kind:'lesson', deck:U.idx.map(i=>deck[i])}
+  }));
+  MENU.push({icon:'📚', wide:true, title:'전체 이어서 ('+deck.length+'장)',
+             desc:'① 도면의 기초부터 ⑥ 기호 · 재료 · 용접까지 한 줄로',
+             run:{kind:'lesson', deck:deck}});
+  MENU.push({icon:'⬜', wide:true, title:'빈 칠판', desc:'슬라이드 없이 판서만',
+             run:{kind:'blank'}});
+  return MENU;
+}
 el("btnBoard").onclick=()=>{
-  const p=el("boardPanel"), open=p.classList.contains("hidden");
-  p.classList.toggle("hidden",!open);
-  el("btnBoard").setAttribute("aria-pressed",open);
-  el("btnBoard").textContent = open ? "🖥️ 수업자료 닫기" : "🖥️ 전자칠판 수업자료 열기";
-  if(!open) return;
-  if(!boardReady){
-    if(!window.Board){ el("boardHome").innerHTML='<p class="clshint">수업자료를 불러오지 못했습니다.</p>'; return; }
-    Board.home(el("boardHome"),{hint:'슬라이드마다 마지막에 <b>그 주제의 학생용 도구</b>로 넘어가는 버튼이 있습니다 — 설명 → 바로 실습으로 이어 주세요.<br>결과수집 링크(<code>?rc=…</code>)로 열었다면 도구로 넘어갈 때도 그대로 따라갑니다.'});
-    boardReady=true;
-  }
-  p.scrollIntoView({behavior:"smooth",block:"nearest"});
+  if(!window.BoardPro){ alert("수업 슬라이드를 불러오지 못했습니다. 인터넷 연결을 확인해 주세요."); return; }
+  if(!boardMenu) boardMenu=boardMenuBuild();
+  BoardPro.open({
+    title:'📽️ 제도 마스터 · 수업 슬라이드',
+    sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
+        '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다. 마지막 단계에는 <b>그 주제의 학생용 도구</b>로 넘어가는 링크가 있습니다.',
+    menu:boardMenu
+  });
 };
-/* 수업모드 스위치 — 켜면 도구가 처음부터 큰 화면(수업모드)으로 열린다 */
-const CKEY="drawing_hub_classmode";
-let classOn=false;
-try{ classOn=localStorage.getItem(CKEY)==="1"; }catch(e){}
-if(new URLSearchParams(location.search).get("class")==="1") classOn=true;
+/* 도구 링크에 결과수집 주소를 물려 준다 */
 function withRC(u){
-  const q=[];
-  if(RC) q.push("rc="+encodeURIComponent(RC));
-  if(classOn) q.push("class=1");
-  return q.length ? u+(u.includes("?")?"&":"?")+q.join("&") : u;
+  return RC ? u+(u.includes("?")?"&":"?")+"rc="+encodeURIComponent(RC) : u;
 }
 
 const G="https://hongyul67-cpu.github.io/";
@@ -238,19 +239,6 @@ const KEY="drawing_hub_done";
 let done=new Set();
 try{ done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]")); }catch(e){}
 const save=()=>{ try{ localStorage.setItem(KEY,JSON.stringify([...done])); }catch(e){} };
-
-function renderClassBtn(){
-  el("btnClass").setAttribute("aria-pressed",classOn);
-  el("btnClass").textContent = classOn ? "🎓 수업모드 켜짐" : "🎓 수업모드로 열기";
-  el("clsHint").innerHTML = classOn
-    ? "카드를 열면 <b>바로 큰 화면</b>으로 뜹니다. <b>← →</b> 나 프레젠터 리모컨으로 넘기세요."
-    : "교실 화면(TV·빔프로젝터)에 띄울 때 켜세요. 글씨가 커지고 리모컨으로 넘길 수 있습니다.";
-}
-el("btnClass").onclick=()=>{
-  classOn=!classOn;
-  try{ localStorage.setItem(CKEY, classOn?"1":"0"); }catch(e){}
-  renderClassBtn(); render();
-};
 
 let filter=0;   // 0 = 전체
 el("filters").innerHTML=
@@ -357,7 +345,6 @@ function drawSheet(p){
 }
 window.addEventListener("resize",()=>drawSheet(TOOLS.filter(t=>done.has(t.u)).length/TOOLS.length));
 
-renderClassBtn();
 if(RC){
   el("rcNote").classList.remove("hidden");
   el("rcNote").innerHTML="✅ <b>결과 제출이 켜진 링크</b>입니다. 여기서 도구를 열면 "+
