@@ -167,7 +167,7 @@ function boardDeck(){
     const ansa=n?(s.ansa-r+n)%n:s.ansa;
     const go=s.go
       ? '<div style="margin-top:10px"><a href="'+withRC(s.go[1])+'" '+
-        'style="color:#7cc6ff;font-weight:800;text-decoration:underline">'+s.go[0]+' →</a></div>'
+        'style="color:#1d6fd6;font-weight:800;text-decoration:underline">'+s.go[0]+' →</a></div>'
       : '';
     return Object.assign({},s,{anso:anso,ansa:ansa,anse:(s.anse||'')+go});
   });
