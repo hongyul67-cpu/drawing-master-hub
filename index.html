@@ -6,10 +6,10 @@
 <title>제도 마스터 — 기계·기초 제도 학습도구 모음</title>
 <style>
   :root{
-    --bg:#0b2540; --panel:#123459; --panel-light:#1c4474;
-    --text:#eaf4ff; --text-dim:#9fc1e0; --accent:#ffb454;
-    --correct:#5fd86f; --grid:rgba(234,244,255,0.06);
-    --paper:#f4efe0; --ink:#1c3247; --link:#5bc8de;
+    --bg:#f6f7fb; --panel:#ffffff; --panel-light:#f3f5fa;
+    --text:#2b2f3a; --text-dim:#5f667a; --accent:#4a7dff;
+    --correct:#2c9a3f; --grid:transparent;
+    --paper:#fffdf8; --ink:#1c3247; --link:#0e7490;
   }
   *{box-sizing:border-box}
   body{margin:0;color:var(--text);min-height:100vh;padding:20px 14px 70px;
@@ -20,7 +20,7 @@
   .eyebrow{font-size:.74rem;letter-spacing:.18em;color:var(--accent);text-transform:uppercase;font-weight:700;margin-bottom:6px}
   h1{font-size:1.6rem;margin:0 0 5px}
   .subtitle{color:var(--text-dim);font-size:.94rem;margin-bottom:18px;line-height:1.6}
-  .panel{background:var(--panel);border:1px solid rgba(234,244,255,.12);border-radius:14px;padding:20px;margin-bottom:18px}
+  .panel{background:var(--panel);border:1px solid rgba(43,47,58,.12);border-radius:14px;padding:20px;margin-bottom:18px}
 
   /* 진행 상황 — 도면 한 장이 완성되어 간다 */
   .progwrap{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
@@ -30,36 +30,36 @@
   .bignum{font-size:2.4rem;font-weight:800;color:var(--accent);line-height:1}
   .bignum small{font-size:1rem;color:var(--text-dim);font-weight:700}
   .progmsg{font-size:.9rem;color:var(--text-dim);line-height:1.6;margin-top:8px}
-  .bar{height:9px;border-radius:5px;background:#0f2032;overflow:hidden;margin-top:12px;border:1px solid rgba(234,244,255,.14)}
+  .bar{height:9px;border-radius:5px;background:#f3f5fa;overflow:hidden;margin-top:12px;border:1px solid rgba(43,47,58,.14)}
   .bar i{display:block;height:100%;background:linear-gradient(90deg,var(--link),var(--accent));width:0;transition:width .5s}
 
-  .rcnote{background:rgba(95,216,111,.12);border:1px solid rgba(95,216,111,.4);border-radius:10px;
+  .rcnote{background:rgba(44,154,63,.12);border:1px solid rgba(44,154,63,.4);border-radius:10px;
           padding:11px 14px;font-size:.87rem;color:var(--text-dim);line-height:1.6;margin-bottom:16px}
   .rcnote b{color:var(--correct)}
   .hidden{display:none !important}
   .classrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
-  .clsbtn{background:transparent;border:1px solid rgba(255,180,84,.55);color:var(--accent);
+  .clsbtn{background:transparent;border:1px solid rgba(74,125,255,.55);color:var(--accent);
           border-radius:24px;padding:11px 18px;font-size:.88rem;font-weight:800;cursor:pointer;
           min-height:46px;font-family:inherit}
-  .clsbtn:hover{background:rgba(255,180,84,.14)}
-  .clsbtn[aria-pressed="true"]{background:var(--accent);color:#1a1306;border-color:var(--accent)}
+  .clsbtn:hover{background:rgba(74,125,255,.14)}
+  .clsbtn[aria-pressed="true"]{background:var(--accent);color:#ffffff;border-color:var(--accent)}
   .clshint{font-size:.84rem;color:var(--text-dim);line-height:1.6}
   .clshint b{color:var(--accent)}
 
   .filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
-  .fbtn{background:transparent;border:1px solid rgba(234,244,255,.22);color:var(--text-dim);
+  .fbtn{background:transparent;border:1px solid rgba(43,47,58,.22);color:var(--text-dim);
         padding:10px 14px;border-radius:9px;cursor:pointer;font-size:.85rem;font-weight:700;font-family:inherit}
   .fbtn:hover{border-color:var(--accent);color:var(--text)}
-  .fbtn[aria-pressed="true"]{background:var(--accent);color:#1a1306;border-color:var(--accent)}
+  .fbtn[aria-pressed="true"]{background:var(--accent);color:#ffffff;border-color:var(--accent)}
 
   .stagehead{display:flex;align-items:baseline;gap:10px;margin:22px 0 10px}
   .stagehead h2{font-size:1.05rem;margin:0;color:var(--accent)}
   .stagehead span{font-size:.83rem;color:var(--text-dim)}
 
   .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(266px,1fr));gap:12px}
-  .card{background:var(--panel);border:1px solid rgba(234,244,255,.14);border-radius:13px;
+  .card{background:var(--panel);border:1px solid rgba(43,47,58,.14);border-radius:13px;
         padding:15px 16px 13px;display:flex;flex-direction:column;gap:8px;position:relative}
-  .card.done{border-color:rgba(95,216,111,.55);background:#103a4a}
+  .card.done{border-color:rgba(44,154,63,.55);background:#103a4a}
   .card .top{display:flex;align-items:flex-start;gap:9px}
   .card .emo{font-size:1.5rem;line-height:1.1;flex:none}
   .card .nm{font-weight:800;font-size:1rem;line-height:1.35}
@@ -67,17 +67,17 @@
                padding:3px 10px;font-size:.72rem;font-weight:800;letter-spacing:.03em}
   .card .desc{font-size:.83rem;color:var(--text-dim);line-height:1.55;flex:1}
   .card .acts{display:flex;gap:8px;align-items:center;margin-top:2px}
-  .card a.open{flex:1;text-align:center;background:var(--accent);color:#1a1306;text-decoration:none;
+  .card a.open{flex:1;text-align:center;background:var(--accent);color:#ffffff;text-decoration:none;
                font-weight:800;font-size:.88rem;padding:11px 10px;border-radius:9px;min-height:44px;
                display:flex;align-items:center;justify-content:center}
   .card a.open:hover{filter:brightness(1.08)}
   .card button.chk{flex:none;width:46px;min-height:44px;border-radius:9px;cursor:pointer;font-size:1.1rem;
-        background:transparent;border:1px solid rgba(234,244,255,.26);color:var(--text-dim);font-family:inherit}
-  .card button.chk[aria-pressed="true"]{background:var(--correct);border-color:var(--correct);color:#0a2d13}
+        background:transparent;border:1px solid rgba(43,47,58,.26);color:var(--text-dim);font-family:inherit}
+  .card button.chk[aria-pressed="true"]{background:var(--correct);border-color:var(--correct);color:#ffffff}
   .card .tag{position:absolute;top:13px;right:14px;font-size:.7rem;color:var(--text-dim)}
 
   .foot{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
-  .btn{border:none;border-radius:10px;background:transparent;border:1px solid rgba(234,244,255,.3);
+  .btn{border:none;border-radius:10px;background:transparent;border:1px solid rgba(43,47,58,.3);
        color:var(--text);font-weight:700;font-size:.88rem;padding:12px 18px;cursor:pointer;min-height:46px;font-family:inherit}
   .btn:hover{border-color:var(--accent)}
   footer{max-width:900px;margin:20px auto 0;color:var(--text-dim);font-size:.8rem;line-height:1.7;text-align:center}
@@ -87,6 +87,21 @@
     .cards{grid-template-columns:1fr} #sheetCv{height:170px}
     h1{font-size:1.35rem}
   }
+
+  /* ── 귀여운 키트 (lighten.py 2026-12-08) — 통통한 단추·둥근 카드 ── */
+  .panel,.card{border-width:2px;border-radius:24px;box-shadow:0 4px 0 #e8ebf2}
+  .tab{border-width:2px;border-radius:16px;font-weight:800;box-shadow:0 3px 0 #e8ebf2;transition:transform .07s,box-shadow .07s}
+  .tab:active{transform:translateY(3px);box-shadow:none}
+  .tab[aria-pressed="true"],.tab.on,.tab.active{box-shadow:0 3px 0 #3361e0}
+  .tab.arcade{background:#ffb020;color:#fff;border-color:#ffb020;box-shadow:0 3px 0 #e0900a}
+  .tab.arcade:hover{color:#fff;filter:brightness(1.05)}
+  .btn{border-radius:16px;font-weight:900;transition:transform .07s,box-shadow .07s}
+  .btn:not(.ghost):not(:disabled){box-shadow:0 4px 0 #3361e0}
+  .btn.ghost{border-width:2px;box-shadow:0 4px 0 #e8ebf2}
+  .btn:active:not(:disabled){transform:translateY(4px);box-shadow:none}
+  .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
+  .choice.correct{box-shadow:0 3px 0 #58cc6a}
+  .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 </style>
 </head>
 <body>
@@ -306,7 +321,7 @@ function drawSheet(p){
   g.fillStyle="#ffffff"; g.fillRect(x0,y0,sw,sh);
   g.strokeStyle="#c8bfa6"; g.lineWidth=1; g.strokeRect(x0,y0,sw,sh);
 
-  const ink="#1c3247", thin="#8fb3cf";
+  const ink="#1c3247", thin="#64748b";
   const st=(k)=>p>=k;                       // 완료 비율에 따라 요소가 하나씩 나타난다
   const L=20/297*sh, M=10/297*sh;
   if(st(0.001)){ g.strokeStyle=ink; g.lineWidth=1.6;
