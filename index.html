@@ -140,7 +140,7 @@ span.gi-veil{display:inline-block}
   <!-- 수업 슬라이드 — 예전 board.html 이 여기로 들어왔습니다 -->
   <div class="classrow">
     <button class="clsbtn" id="btnBoard" type="button">📽️ 수업 슬라이드 열기</button>
-    <span class="clshint">앞에서 설명할 때 쓰는 슬라이드 <b>25장</b>(단원 6개) — 요점 → 발문 → 퀴즈 → 정답 순으로 한 장씩 엽니다.</span>
+    <span class="clshint">단원 6개 · 슬라이드 <b>25장</b>. 학생용 활동지는 슬라이드를 열고 <b>슬라이드 인쇄 → 학생용 활동지</b>에서 단원을 골라 인쇄하세요.</span>
   </div>
 
   <div class="filters" id="filters"></div>
@@ -317,7 +317,7 @@ function render(){
             '<div class="nm">'+t.n+'</div><span class="badge">'+t.b+'</span></div></div>'+
           '<div class="desc">'+t.d+'</div>'+
           '<div class="acts">'+
-            '<a class="open" href="'+withRC(G+t.u+"/")+'" target="_blank" rel="noopener">열기 →</a>'+
+            '<a class="open" href="'+withRC(G+t.u+(t.u.endsWith(".html")?"":"/"))+'" target="_blank" rel="noopener">열기 →</a>'+
             '<button class="chk" type="button" data-u="'+t.u+'" aria-pressed="'+on+'" '+
               'title="완료 표시" aria-label="'+t.n+' 완료 표시">'+(on?"✓":"○")+'</button>'+
           '</div></div>';
