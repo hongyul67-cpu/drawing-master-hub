@@ -406,6 +406,11 @@ if(RC){
     "제출 주소가 <b>자동으로 따라갑니다</b> — 학생에게 이 주소 하나만 주면 됩니다.";
 }
 render();
+// 학생 주소와 설명 장을 직접 열 때도 기존 수업 메뉴의 출처와 제출 설정을 유지한다.
+const linkedLesson = new URLSearchParams(location.search);
+if (!linkedLesson.has('bp-order') && (linkedLesson.get('bp-slide') || linkedLesson.get('bp-sheet'))) {
+  el("btnBoard").click();
+}
 })();
 </script>
 <!-- 공용 기록 초기화 (교실 공용 PC용) -->
