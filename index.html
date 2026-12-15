@@ -102,6 +102,7 @@
   .choice{border-radius:16px;box-shadow:0 3px 0 #e8ebf2}
   .choice.correct{box-shadow:0 3px 0 #58cc6a}
   .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
+.dim-extra{display:block;align-self:flex-start;margin:0 0 10px;padding:8px 0;line-height:1.5;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;word-break:keep-all;overflow-wrap:anywhere}
 </style>
 <style>
 /* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
@@ -317,6 +318,7 @@ function render(){
           '<div class="top"><span class="emo">'+t.e+'</span><div>'+
             '<div class="nm">'+t.n+'</div><span class="badge">'+t.b+'</span></div></div>'+
           '<div class="desc">'+t.d+'</div>'+
+          (t.u==='domyeon-master'?'<a class="dim-extra" href="'+withRC(G+'dimensioning-master/')+'" target="_blank" rel="noopener">치수 기입 · 연습과 장착판 짝 실습 ↗</a>':'')+
           '<div class="acts">'+
             '<a class="open" href="'+withRC(G+t.u+(t.u.endsWith(".html")?"":"/"))+'" target="_blank" rel="noopener">열기 →</a>'+
             '<button class="chk" type="button" data-u="'+t.u+'" aria-pressed="'+on+'" '+
