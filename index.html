@@ -103,20 +103,13 @@
   .choice.correct{box-shadow:0 3px 0 #58cc6a}
   .choice.wrong{box-shadow:0 3px 0 #ff8a9a}
 .dim-extra{display:block;align-self:flex-start;margin:0 0 10px;padding:8px 0;line-height:1.5;font-weight:700;color:inherit;text-decoration:underline;text-underline-offset:3px;word-break:keep-all;overflow-wrap:anywhere}
-</style>
-<style>
-/* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장의 빈칸 답이 있으면 빈칸을 다 열 때까지 흐리게 가린다.
-   재료기호 마스터와 같은 방식. 빈칸(.bp-bl)이 하나라도 닫혀 있으면 흐림 — 열리는 대로 CSS 가 알아서 걷는다. 크게 보기 창(#bp-zin)도 같다. */
-.gi-vw{position:relative}
-.gi-veil{transition:filter .35s,opacity .35s}
-span.gi-veil{display:inline-block}
-#bp-in:has(.bp-bl:not(.on)) .gi-veil,#bp-zin:has(.bp-bl:not(.on)) .gi-veil{filter:blur(9px) grayscale(.3);opacity:.75}
-.gi-vw::after{content:"🔒 빈칸을 다 열면 그림이 보여요";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:12px;padding:.35em .9em;font-size:clamp(12px,1.1vw,20px);font-weight:700;white-space:nowrap;pointer-events:none;display:none}
-#bp-in:has(.bp-bl:not(.on)) .gi-vw::after,#bp-zin:has(.bp-bl:not(.on)) .gi-vw::after{display:block}
-/* 발문·퀴즈 글이 빈칸 답을 말하면 퀴즈 통째로(문제·보기·해설) 흐림 — 보기 하나만 흐리면 그게 정답 힌트가 된다 */
-.gi-qlock{display:none;font-size:.78em;font-weight:700;background:#fff;color:#2b2f3a;border:2px solid #c9d3ea;border-radius:10px;padding:.05em .6em;margin-right:.45em;vertical-align:middle}
-#bp-in:has(.bp-bl:not(.on)) .gi-qlock,#bp-zin:has(.bp-bl:not(.on)) .gi-qlock{display:inline-block}
-.ps-root .gi-qlock{display:none!important}
+.plan{margin:0 0 16px;line-height:1.68;word-break:keep-all;overflow-wrap:anywhere}
+.plan summary{cursor:pointer;font-weight:700}
+.plan li{margin:8px 0}
+.plan a,.classrow a{color:inherit;text-underline-offset:3px}
+.card .top>div,.classrow>*{min-width:0;overflow-wrap:anywhere}
+.card .nm,.stagehead h2,.fbtn,.classrow a{word-break:keep-all}
+@media(max-width:520px){.classrow{gap:7px}.stagehead{flex-wrap:wrap}.classrow a,.clshint,.plan{font-size:.92rem}.card .nm{line-height:1.4}}
 </style>
 </head>
 <body>
@@ -142,8 +135,17 @@ span.gi-veil{display:inline-block}
   <div class="classrow">
     <button class="clsbtn" id="btnBoard" type="button">📽️ 수업 슬라이드 열기</button>
     <a href="https://hongyul67-cpu.github.io/domyeon-master/title-block.html">1~2차시 · 표제란에서 작업 도면 고르기</a>
-    <span class="clshint">단원 6개 · 슬라이드 <b>25장</b>. 학생용 활동지는 슬라이드를 열고 <b>슬라이드 인쇄 → 학생용 활동지</b>에서 단원을 골라 인쇄하세요.</span>
+    <span class="clshint">6단원 · <b>25장</b> · 단원별 형성평가. 각 장의 <b>활동지</b>에서 같은 그림으로 PC에 답하거나 A4로 인쇄합니다.</span>
   </div>
+  <details class="plan">
+    <summary>두 차시 진행 예시 · ① 도면의 기초, 2장 척도</summary>
+    <ol>
+      <li><b>준비</b> · 1장에서 도면의 표제란을 찾고, 가로·세로와 단위 mm를 확인합니다.</li>
+      <li><b>첫 시간</b> · <a href="?bp-slide=s-1vk5tgb">2장 척도 열기</a>. “세 그림이 나타내는 부품 중 실제로 가장 큰 것을 골라 보세요. 크기가 같을 수도 있어요.” 학생이 먼저 고르고, 교사가 세 그림 아래의 실물 치수와 각 척도를 짚습니다. ‘같이 복습하자’를 열어 80 × 40 mm 판을 1:2로 그리면 그림과 치수는 각각 얼마인지 묻고 근거를 듣습니다.</li>
+      <li><b>둘째 시간</b> · 교사가 1:1은 그림 길이와 실제 길이가 같은 것을 한 번 보입니다. 학생은 <a href="?bp-sheet=s-1vk5tgb" target="_blank" rel="noopener">2장 학생 PC·A4</a>에 1:2일 때의 답과 계산을 적습니다. 짝이 그림의 가로 길이와 기입 치수를 구별했는지 확인합니다. 역할을 바꾸고 관련 자료에서 ‘같은 사례 PC’를 열어 두 번째 판을 1:4로 그릴 때의 길이를 구합니다.</li>
+      <li><b>단원 마무리</b> · 5장까지 배운 뒤 수업 메뉴에서 ‘도면의 기초’ 형성평가를 엽니다.</li>
+    </ol>
+  </details>
 
   <div class="filters" id="filters"></div>
   <div id="list"></div>
@@ -174,6 +176,28 @@ const RC=new URLSearchParams(location.search).get("rc");
    슬라이드 마지막의 「학생용 도구로 가기」 링크에는 ?rc= 를 여기서 물려 준다. */
 let boardMenu=null;
 
+/* 학생 PC와 인쇄는 현재 장의 도면과 질문을 쓴다. 관련 자료의 도면이 다르면 ‘응용’으로 구별한다. */
+function practiceLinks(i){
+  const root='https://hongyul67-cpu.github.io/';
+  const week=[5,6,7,8,8, 1,3,4, 5,6,7,5,8, 10,11,12,9, 13,15,17, 2,4,5,7,13][i];
+  const no=String(week).padStart(2,'0');
+  const course=i<5?'domyeon-master':i<20?'basic-construction-master':
+               i<23?'mechanical-drawing-symbols':i===23?'material-symbol-master':'weld-symbol-master';
+  const base=root+course+'/';
+  const add=(label,path)=>({label:'응용 · '+label,url:base+path});
+  if(i===0)return [
+    add('실습 · 작업 도면 고르기','title-block/workbench.html'),
+    add('유인물 · 표제란 읽기','handout/w01.html'),
+    add('보충 · 도면 정보 확인','handout/w02.html')
+  ];
+  const pair=i<5?'week-room.html?w='+week:'handout/class-w'+no+'.html';
+  const part=i<5?2:i<20?Math.min(4,Math.ceil(week/4)):Math.ceil(week/5);
+  return [
+    add('짝 실습 · '+['','','척도','선종','치수','치수','교점','형상','순서','시점','배치','모서리','방향','두 그림','절단면','절단 위치','오류 찾기','화살표','등각 그림','접는 변','전개 순서','지름과 반지름','표면 지시','기호 판독','재료기호','용접 지시 쪽'][i+1],pair+'#practice'),
+    add('유인물 · 실습 기록',pair+(i<5?'&':'?')+'paper=1'),
+    add('보충 설명과 연습','handout/m'+part+'-plus.html')
+  ];
+}
 function boardDeck(){
   return LESSON.map((s,i)=>{
     /* 보기 순서를 슬라이드마다 한 칸씩 돌린다 — 정답이 늘 같은 자리에 오지 않게.
@@ -181,39 +205,13 @@ function boardDeck(){
     const n=(s.anso||[]).length, r=n?i%n:0;
     const anso=n?s.anso.slice(r).concat(s.anso.slice(0,r)):s.anso;
     const ansa=n?(s.ansa-r+n)%n:s.ansa;
-    const go=s.go
-      ? '<div style="margin-top:10px"><a href="'+withRC(s.go[1])+'" '+
-        'style="color:#1d6fd6;font-weight:800;text-decoration:underline">'+s.go[0]+' →</a></div>'
-      : '';
-    return Object.assign({},s,{anso:anso,ansa:ansa,anse:(s.anse||'')+go});
+    const materials=practiceLinks(i);
+    if(s.go)materials.unshift({label:'응용 · '+s.go[0],url:withRC(s.go[1])});
+    return Object.assign({},s,{anso,ansa,materials});
   });
 }
 function boardMenuBuild(){
   const deck=boardDeck();
-  /* 수업 슬라이드 정답 유출 막기(12-09) — 그림·캡션·발문·퀴즈 글자에 그 장 빈칸({{답}})이 있으면 흐림으로 감싼다.
-     띄어쓰기·기호·그림의 ? 이름표는 빼고 견준다(판정기와 같은 기준). 빈칸을 다 열면 CSS 가 걷는다. */
-  (function(){
-    var norm=function(x){ return String(x).replace(/<[^>]+>/g," ").replace(/&[a-z#0-9]+;/gi," ").replace(/[\s·,()\[\]~\-–—→\/:.「」『』'"“”‘’!?]+/g,""); };
-    var leak=function(txt,pts){
-      var T=norm(txt), re=/\{\{([^}]+)\}\}/g, m, all=(pts||[]).join(" ");
-      while((m=re.exec(all))){ var A=norm(m[1]); if(A && T.indexOf(A)>=0) return true; }
-      return false;
-    };
-    var QLOCK=function(w){ return '<span class="gi-qlock">🔒 빈칸을 다 열면 '+w+'가 보여요</span>'; };
-    var VW=function(x){ return '<span class="gi-veil">'+x+'</span>'; };
-    (deck||[]).forEach(function(s){
-      if(!s || s._gv) return; s._gv=1;
-      var lk=function(t){ return t!=null && t!=='' && leak(t,s.pts); };
-      if(s.svg && lk(s.svg)) s.svg='<div class="gi-vw"><div class="gi-veil">'+s.svg+'</div></div>';
-      if(s.fig && typeof LF!=='undefined' && LF[s.fig]){ try{ if(lk(LF[s.fig]())) s._fv=1; }catch(e){} }
-      if(s.cap && lk(s.cap)) s.cap=VW(s.cap);
-      if(lk(s.ask)) s.ask=QLOCK('발문')+VW(s.ask);
-      if(s.ansq && (lk(s.ansq) || (s.anso||[]).some(lk) || lk(s.anse))){
-        s.ansq=QLOCK('퀴즈')+VW(s.ansq); s.anso=(s.anso||[]).map(VW); if(s.anse) s.anse=VW(s.anse);
-      } else if(!s.ansq && lk(s.anse)) s.anse=VW(s.anse);
-    });
-  })();
-
   const MENU=UNITS.map(U=>({
     icon:'📘', title:U.name, desc:'슬라이드 '+U.idx.length+'장',
     run:{kind:'lesson', deck:U.idx.map(i=>deck[i])}
@@ -230,14 +228,15 @@ el("btnBoard").onclick=()=>{
   if(!boardMenu) boardMenu=boardMenuBuild();
   BoardPro.open({
     title:'📽️ 제도 마스터 · 수업 슬라이드',
-    sub:'요점 → <b>발문</b> → 퀴즈 → 정답을 하나씩 엽니다. 화면 어디든 바로 판서됩니다.<br>'+
-        '요점 속 <b>파란 빈칸</b>은 눌러야 답이 보입니다. 마지막 단계에는 <b>그 주제의 학생용 도구</b>로 넘어가는 링크가 있습니다.',
+    sub:'그림을 먼저 보고 선택해요. 선생님의 설명 뒤에 <b>같이 복습하자</b>를 눌러 근거를 확인합니다.<br>형성평가는 아래 단원별 묶음에서 따로 진행합니다.',
     menu:boardMenu
   });
 };
 /* 도구 링크에 결과수집 주소를 물려 준다 */
 function withRC(u){
-  return RC ? u+(u.includes("?")?"&":"?")+"rc="+encodeURIComponent(RC) : u;
+  const dest=new URL(u,location.href);
+  if(RC) dest.searchParams.set("rc",RC);
+  return dest.href;
 }
 
 const G="https://hongyul67-cpu.github.io/";
@@ -276,11 +275,11 @@ const TOOLS=[
  {s:3,e:"⟂",n:"기계제도 기호 마스터",u:"mechanical-drawing-symbols",b:"기계제도 Ⅰ",
   d:"표면 거칠기 · 치수공차와 끼워맞춤 · 기하공차",rc:1},
  {s:3,e:"🔩",n:"재료기호 마스터",u:"material-symbol-master",b:"기계제도 Ⅰ-9",
-  d:"SM45C · SS400 · GC250 해독 + 조각을 끼워 기호 조립 + 부품란 읽기",rc:1},
+  d:"SM45C · SS400(구 표기) · GC250 해독 + 조각을 끼워 기호 조립 + 부품란 읽기",rc:1},
  {s:3,e:"🔥",n:"용접기호 마스터",u:"weld-symbol-master",b:"기계제도 Ⅴ-1",
-  d:"실선=화살표 쪽 / 파선=반대쪽 · 기본기호 9종 · 보조기호 · 치수 z a n×l(e) d",rc:1},
+  d:"이중 기준선 방식(A)에서 실선과 파선의 뜻 · 기본기호와 치수 읽기",rc:1},
  {s:3,e:"📝",n:"자동화설비기능사 실기 도면게임",u:"automation-practical-exam",b:"실기 대비",
-  d:"공개도면 문제게임 3모드(해독 · 3D매칭 · 치수찾기)",rc:1},
+  d:"실기 도면에서 치수를 찾고 계산하기 · 입체와 도면 짝짓기",rc:1},
  /* 2026-12-07 — 컴퓨터를 이용한 제도(AutoCAD 2D 본편). 명령행 시뮬레이터로 기계 부품을 직접 그린다 */
  {s:3,e:"🖥️",n:"오토캐드 마스터",u:"autocad-master",b:"기초제도 6 · CAD",
   d:"AutoCAD 2D 명령 배우기 · 명령행 시뮬레이터로 기계 부품 그리기 · 게임 3종 · 종합시험",rc:1}
@@ -410,7 +409,7 @@ if(RC){
 render();
 // 학생 주소와 설명 장을 직접 열 때도 기존 수업 메뉴의 출처와 제출 설정을 유지한다.
 const linkedLesson = new URLSearchParams(location.search);
-if (!linkedLesson.has('bp-order') && (linkedLesson.get('bp-slide') || linkedLesson.get('bp-sheet'))) {
+if (linkedLesson.get('bp-order')==='1' || linkedLesson.get('bp-slide') || linkedLesson.get('bp-sheet')) {
   el("btnBoard").click();
 }
 })();
