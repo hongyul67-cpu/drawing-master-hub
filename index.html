@@ -124,6 +124,19 @@
 #drCourses b{margin-right:auto;color:#163753;line-height:1.5}
 #drCourses a{color:#175888;background:#edf5fc}
 #drCourses a:last-child{color:#116253;background:#dcf8f0}
+@media screen and (max-width:960px){
+ body>button:is(#bb-btn,.tr-btn){position:static!important;inset:auto!important;transform:none!important;vertical-align:middle;min-height:44px;margin:6px!important}
+}
+#projection{border-block:1px solid #cce0ec;background:#f6fbff}
+#projection summary{cursor:pointer;padding:17px 20px;font-weight:750;color:#133958}
+#projection summary::after{content:'수업 8개 펼치기';float:right;font-size:.84rem;color:#196154}
+#projection[open] summary::after{content:'접기'}
+#projection p{padding:0 20px 9px;margin:0;color:#405d72;line-height:1.5;font-size:.9rem}
+#projection>div{display:flex;flex-wrap:wrap;gap:6px;align-items:center;border-top:1px solid #dceaf4;padding:9px 20px}
+#projection strong{margin-right:auto;color:#103e57;font-size:.97rem}
+#projection a{padding:8px 11px;font-size:.88rem;background:#e1eff9;color:#174e81}
+#projection a:last-child{background:#cef3ed;color:#125347}
+@media(max-width:550px){#projection summary{font-size:14px;padding:16px 11px}#projection>div{padding:9px 10px;gap:4px}#projection strong{font-size:14px}#projection a{font-size:13px;padding:9px 8px}#projection summary::after{font-size:12px}}
 .drHome a:hover,.drHome a:focus-visible{outline:2px solid #429ec6}
 .drArchive>summary{padding:13px 17px;cursor:pointer;background:#e9f0f7;border-radius:12px;color:#21486c;font-weight:700}
 .drArchive{margin:12px 0}.drArchive .panel{margin-top:12px}
@@ -277,14 +290,41 @@ function withRC(u){
 }
 
 const G="https://hongyul67-cpu.github.io/";
-const gameURL=(key,sid)=>withRC(G+'links-master/arcade/?v=9e0787a#solo/'+key+'/field'+(sid?'/'+sid+'/select':''));
+const gameURL=(key,sid)=>withRC(G+'links-master/arcade/?v=ee209b4#solo/'+key+'/field'+(sid?'/'+sid+'/select':''));
 function lessonButton(name,url){
  const a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener';return a
 }
-for(const [title,key,sid] of [['선 그리기','drafting','sqb52x'],['투상도 완성','projection','s1w9p8l6'],['치수 넣기','drafting','spbbfn3'],['종합 보스 ›','drafting','sw7wuq2']]){
+for(const [title,key,sid] of [['선 그리기','drafting','sqb52x'],['투상도 완성','projection','s1w9p8l6'],['치수 넣기','drafting','spbbfn3'],['단면 해칭','projection','sihnl47'],['종합 보스 ›','drafting','sw7wuq2']]){
  el('drPractice').append(lessonButton(title,gameURL(key,sid)))
 }
-for(const [name,key,path] of [['기초 제도','drafting','domyeon-master'],['작도와 투상','projection','tusang-master'],['기호·재료·용접','drawing-symbols','mechanical-drawing-symbols'],['CAD·모델링','cad','cad-3d-master']]){
+for(const [name,key,path] of [['기초 제도','drafting','domyeon-master'],['작도와 투상','projection',''],['기호·재료·용접','drawing-symbols','mechanical-drawing-symbols'],['CAD·모델링','cad','cad-3d-master']]){
+ if(key==='projection'){
+  const group=document.createElement('details'),head=document.createElement('summary');
+  group.id='projection';head.textContent='작도와 투상 · 단면도';group.append(head);
+  const help=document.createElement('p');help.textContent='배울 내용을 고르세요. 수업에서 시작해 같은 주제의 실습과 게임으로 이어집니다.';group.append(help);
+  for(const [name,repo,first,sid,extra] of [
+    ['기본 작도','basic-construction-master','bc-1','sj9bhwm','plane-outline'],
+    ['정투상도','tusang-master','ts-1','s1b7y2zg','three-view-place'],
+    ['3면도 그리기','three-view-trainer','tv-1','s1tj9a5q'],
+    ['블록 쌓기','block-view-matching','bv-1','sazm6s3'],
+    ['단면도 체험','section-view-explorer','sx-1','secebii'],
+    ['단면도와 해칭','danmyeon-master','sr-1','s165gva3','section-cut'],
+    ['특수 투상도','teuksu-tusang-master','sp-1','s1xz7vky','special-net'],
+    ['전개도','jeongaedo-master','nt-1','s1u9gpgb']
+  ]){
+   const line=document.createElement('div'),main=document.createElement('strong'),root=G+repo+'/';
+   const add=(text,path)=>{const a=lessonButton(text,withRC(path));a.setAttribute('aria-label',name+' '+text);line.append(a)};
+   main.textContent=name;line.append(main);add('수업',root+'?bp-slide='+first);
+   add('실습',extra?root+extra+'.html?module-stage=1#slides':root);
+   add('게임',gameURL('projection',sid));group.append(line)
+  }
+  const end=document.createElement('div');end.append(lessonButton('작도·투상·단면 게임 전체 47단원',gameURL(key)));
+  group.append(end);el('drCourses').append(group);
+  const reveal=()=>{if(location.hash==='#projection'){group.open=true;group.scrollIntoView({block:'start'})}};
+  window.addEventListener('hashchange',reveal);
+  if(location.hash==='#projection')requestAnimationFrame(reveal);
+  continue
+ }
  const row=document.createElement('div'),title=document.createElement('b');title.textContent=name;
  row.append(title,lessonButton('수업',withRC(G+path+'/')),lessonButton('게임',gameURL(key)));
  el('drCourses').append(row)
