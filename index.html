@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>제도 마스터 — 기계·기초 제도 학습도구 모음</title>
+<title>제도 수업 · 부품 도면 실습과 단원별 게임</title>
 <style>
   :root{
     --bg:#f6f7fb; --panel:#ffffff; --panel-light:#f3f5fa;
@@ -110,17 +110,52 @@
 .card .top>div,.classrow>*{min-width:0;overflow-wrap:anywhere}
 .card .nm,.stagehead h2,.fbtn,.classrow a{word-break:keep-all}
 @media(max-width:520px){.classrow{gap:7px}.stagehead{flex-wrap:wrap}.classrow a,.clshint,.plan{font-size:.92rem}.card .nm{line-height:1.4}}
+.drHome{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 5px 22px #0e324412;margin-bottom:14px;border:1px solid #d2e3ee}
+.drStudio{display:flex;align-items:center;gap:10px;background:linear-gradient(116deg,#0b253f,#184966);padding:22px;color:#fff}
+.drStudio>div{flex:1}.drStudio svg{width:25%;max-width:206px}
+.drStudio small{color:#82f4d7;letter-spacing:.06em;font-weight:700}
+.drStudio h2{font-size:1.42rem;margin:7px 0 15px;color:white;line-height:1.28}
+.drHome a{border-radius:10px;padding:10px 15px;font-size:.94rem;display:inline-block;text-decoration:none;line-height:1.35;font-weight:750;white-space:nowrap}
+.drPractice{display:flex;flex-wrap:wrap;gap:7px}
+.drPractice a{background:#244863;border:1px solid #5999b8;color:white}
+.drPractice a:last-child{background:#8df0d5;color:#0b3440;border-color:#8df0d5}
+#drCourses>div{display:flex;align-items:center;gap:8px;padding:13px 20px;border-bottom:1px solid #e0edf4}
+#drCourses>div:last-child{border-bottom:0}
+#drCourses b{margin-right:auto;color:#163753;line-height:1.5}
+#drCourses a{color:#175888;background:#edf5fc}
+#drCourses a:last-child{color:#116253;background:#dcf8f0}
+.drHome a:hover,.drHome a:focus-visible{outline:2px solid #429ec6}
+.drArchive>summary{padding:13px 17px;cursor:pointer;background:#e9f0f7;border-radius:12px;color:#21486c;font-weight:700}
+.drArchive{margin:12px 0}.drArchive .panel{margin-top:12px}
+@media(max-width:600px){.drStudio{padding:16px}.drStudio svg{display:none}.drStudio h2{font-size:1.23rem}#drCourses>div{flex-wrap:wrap;gap:6px;padding:10px 13px}#drCourses b{font-size:15px}#drCourses a,.drPractice a{padding:9px 10px;font-size:14px}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="eyebrow">Technical Drawing · 제도</div>
-  <h1>제도 마스터</h1>
-  <p class="subtitle">기계제도 · 기초제도 수업용 학습도구를 <b>배우는 순서대로</b> 모았습니다. 카드를 눌러 바로 실행하고, 끝낸 것은 <b>✓</b>로 표시해 두세요.</p>
+  <h1>제도 수업</h1>
+  <p class="subtitle">오늘 배우는 내용을 고르세요. <b>수업</b>에서 도면을 읽고 <b>게임</b>에서 직접 완성해 봅니다.</p>
 
   <div class="rcnote hidden" id="rcNote"></div>
 
-  <div class="panel">
+  <section class="drHome" aria-label="제도 수업 선택">
+    <div class="drStudio">
+     <div><small>도면 실습실　/　공장섬</small><h2>부품 도면 완성하기</h2>
+     <div class="drPractice" id="drPractice"></div></div>
+     <svg viewBox="0 0 210 140" aria-hidden="true" fill="none" stroke-linecap="round">
+      <path stroke="#69c1e0" stroke-width="1" d="M32 24V8M176 72V8M32 16H176M23 29H7V117H23M104 30V119" stroke-dasharray="4 4"/>
+      <path d="M32 32H103V69H176V116H32Z" stroke="#ecfcff" stroke-width="3.5" fill="#2e607e"/>
+      <path d="M31 84H176M31 104H176" stroke="#8effdf" stroke-width="2" stroke-dasharray="9 6"/>
+      <path d="M19 94H190" stroke="#ffdc86" stroke-width="2" stroke-dasharray="25 5 3 5"/>
+      <path d="M32 16l10 -3v6ZM176 16l-10 -3v6Z" fill="#69c1e0"/>
+      <rect x="88" y="6" width="31" height="18" fill="#143553"/><text fill="#abe9ff" x="103" y="20" text-anchor="middle" font-size="15">60</text>
+     </svg>
+    </div>
+    <nav id="drCourses" aria-label="과목별 수업과 게임"></nav>
+  </section>
+  <details class="drArchive">
+    <summary>개별 도구 · 완료 기록 보기</summary>
+    <div class="panel">
     <div class="progwrap">
       <div class="sheetbox"><canvas id="sheetCv"></canvas></div>
       <div class="progtext">
@@ -131,6 +166,12 @@
     </div>
   </div>
 
+    <div class="filters" id="filters"></div>
+    <div id="list"></div>
+    <div class="foot">
+      <button class="btn" id="btnReset">이 기기의 개별 도구 완료 기록 지우기</button>
+    </div>
+  </details>
   <!-- 수업 슬라이드 — 예전 board.html 이 여기로 들어왔습니다 -->
   <div class="classrow">
     <button class="clsbtn" id="btnBoard" type="button">📽️ 수업 슬라이드 열기</button>
@@ -147,18 +188,14 @@
     </ol>
   </details>
 
-  <div class="filters" id="filters"></div>
-  <div id="list"></div>
-
   <div class="foot">
-    <button class="btn" id="btnReset">진도 기록 지우기</button>
     <a class="btn" style="text-decoration:none;display:inline-flex;align-items:center"
        href="https://hongyul67-cpu.github.io/links/guide.html" target="_blank" rel="noopener">📖 결과수집 설정 가이드 (교사용)</a>
   </div>
 </div>
 <footer>
   기계제도(서울교과서) · 기초제도(씨마스) 수업 보조 도구 모음<br>
-  진도 표시는 이 기기에만 저장됩니다(localStorage). 제작: hong
+  개별 도구의 완료 표시는 이 기기에 저장됩니다. 게임 진도는 게임 화면에서 확인하세요.
 </footer>
 
 <!-- 수업 슬라이드 원고(lesson.js) + 공용 슬라이드 화면(links/board-pro.js) -->
@@ -240,6 +277,20 @@ function withRC(u){
 }
 
 const G="https://hongyul67-cpu.github.io/";
+const gameURL=(key,sid)=>withRC(G+'links-master/arcade/?v=9e0787a#solo/'+key+'/field'+(sid?'/'+sid+'/select':''));
+function lessonButton(name,url){
+ const a=document.createElement('a');a.textContent=name;a.href=url;a.target='_blank';a.rel='noopener';return a
+}
+for(const [title,key,sid] of [['선 그리기','drafting','sqb52x'],['투상도 완성','projection','s1w9p8l6'],['치수 넣기','drafting','spbbfn3'],['종합 보스 ›','drafting','sw7wuq2']]){
+ el('drPractice').append(lessonButton(title,gameURL(key,sid)))
+}
+for(const [name,key,path] of [['기초 제도','drafting','domyeon-master'],['작도와 투상','projection','tusang-master'],['기호·재료·용접','drawing-symbols','mechanical-drawing-symbols'],['CAD·모델링','cad','cad-3d-master']]){
+ const row=document.createElement('div'),title=document.createElement('b');title.textContent=name;
+ row.append(title,lessonButton('수업',withRC(G+path+'/')),lessonButton('게임',gameURL(key)));
+ el('drCourses').append(row)
+}
+document.querySelector('.classrow a').href=withRC(document.querySelector('.classrow a').href);
+document.querySelector('.drArchive').addEventListener('toggle',()=>{if(document.querySelector('.drArchive').open)window.dispatchEvent(new Event('resize'))});
 const TOOLS=[
  // 1단계 — 도면을 읽기 위한 기초
  /* 교과서 그림 자료실 — 수업 중 그림을 바로 띄워 쓴다. 저작물이라 코드로 잠겨 있다. */
